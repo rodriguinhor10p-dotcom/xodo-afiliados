@@ -59,8 +59,9 @@ a{color:var(--lar2)}
 var CFG = {
   API: "https://primary-production-4f3e3.up.railway.app/webhook/xodo-afiliados",
   LOJA: "https://xodobrasil.shop",            // endereço da loja XODÓ (ex.: https://loja.exemplo.com.br). Vazio = esconde o link de divulgação.
-  WHATSAPP_EQUIPE: "", // só dígitos com DDI (ex.: 5511999999999). Vazio = esconde o botão de ajuda.
-  POLITICA_URL: ""     // página da política de privacidade. Vazio = o cadastro fica bloqueado.
+  WHATSAPP_EQUIPE: "5519971204566", // só dígitos com DDI. Vazio = esconde o botão de ajuda.
+  POLITICA_URL: "https://rodriguinhor10p-dotcom.github.io/xodo-afiliados/politica.html", // página da política de privacidade
+  CADASTRO_ABERTO: false // só vira true depois da revisão da política pelo contador/advogado e de o fluxo 66 estar publicado
 };
 var CANAIS = [["tiktok","TikTok Shop"],["mercadolivre","Mercado Livre"],["shopee","Shopee"],["amazon","Amazon"],["loja","Loja XODÓ"]];
 var TRILHAS = [["iniciante","Iniciante"],["mediano","Mediano"],["pro","Pro"]];
@@ -199,9 +200,9 @@ function telaEntrada(msg){
     '<label>Seu @ ou perfil principal (opcional)</label><input type="text" name="handle" maxlength="60" placeholder="@seuperfil">'+
     '<div class="chk"><input type="checkbox" name="aceite" id="ac"><label for="ac" style="font-weight:600">Li e aceito que a XODÓ use meus dados para o programa de afiliados'+(CFG.POLITICA_URL?' (<a href="'+esc(CFG.POLITICA_URL)+'" rel="noopener" target="_blank">política de privacidade</a>)':'')+'.</label></div>'+
     '<div id="res"></div><button type="submit" id="go">Quero participar</button></form>'+
-    (CFG.POLITICA_URL?'':'<div class="note">Cadastro ainda fechado: estamos finalizando a política de privacidade. Fale com a equipe para receber seu convite.</div>')+
+    (CFG.CADASTRO_ABERTO&&CFG.POLITICA_URL?'':'<div class="note">Cadastro ainda fechado: estamos finalizando os últimos ajustes. Fale com a equipe para receber seu convite.</div>')+
     '</div></div>';
-  var f = document.getElementById("f"); if(!CFG.POLITICA_URL){ document.getElementById("go").disabled = true; }
+  var f = document.getElementById("f"); if(!(CFG.CADASTRO_ABERTO && CFG.POLITICA_URL)){ document.getElementById("go").disabled = true; }
   f.onsubmit = function(e){
     e.preventDefault();
     var fd = new FormData(f), res = document.getElementById("res"), go = document.getElementById("go");
