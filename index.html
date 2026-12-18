@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2B1A3D">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest">
+<title>XODÓ Afiliados</title>
+<style>
+:root{--lar:#FF5A36;--lar2:#D63E1C;--amx:#2B1A3D;--amx2:#4A2F66;--creme:#FFF4E8;--bg:#FFFCF8;--rosa:#FFB4A2;--ver:#1FB58F;--soft:#5E4C70;--line:#EFE3D6;--warn:#B7791F}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--amx);font-family:Nunito,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px}
+body{min-height:100vh;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+.wrap{max-width:480px;margin:0 auto;padding:0 16px}
+header.top{background:var(--amx);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 16px 18px;border-radius:0 0 22px 22px}
+header.top .row{max-width:480px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{font-weight:900;letter-spacing:.5px;font-size:20px}.logo b{color:var(--lar)}
+.hi{font-size:14px;opacity:.85;margin-top:10px;max-width:480px;margin-inline:auto}
+.hi strong{font-size:20px;display:block;opacity:1}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;margin:14px 0;box-shadow:0 2px 10px rgba(43,26,61,.05)}
+.card h2{margin:0 0 10px;font-size:15px;color:var(--soft);font-weight:800;text-transform:uppercase;letter-spacing:.6px}
+.big{font-size:34px;font-weight:900;line-height:1.1}
+.sub{color:var(--soft);font-size:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pill{display:inline-block;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:800}
+.p-em{background:#FFF1D6;color:var(--warn)}.p-ok{background:#DDF6EE;color:#0E7A5F}.p-pg{background:var(--amx);color:#fff}.p-de{background:#EEE6F5;color:var(--amx2)}.p-ca{background:#FBE3E0;color:var(--lar2)}.p-ver{background:#DDF6EE;color:#0E7A5F}.p-nv{background:#EEE6F5;color:var(--amx2)}
+.bar{height:12px;background:var(--creme);border-radius:99px;overflow:hidden;margin:8px 0 4px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--lar),var(--rosa));border-radius:99px}
+.item{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}
+.item .l{min-width:0}.item .t{font-weight:800;overflow-wrap:anywhere}.item .r{text-align:right;white-space:nowrap}
+.empty{text-align:center;color:var(--soft);padding:18px 8px}
+button,.btn{font:inherit;font-weight:800;border:0;border-radius:14px;padding:14px 18px;background:var(--lar);color:#fff;cursor:pointer;width:100%;display:block;text-align:center;text-decoration:none}
+button:active{background:var(--lar2)}button.sec{background:var(--creme);color:var(--amx)}button:disabled{opacity:.6}
+input[type=text],input[type=email],input[type=tel]{font:inherit;width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--amx);margin:4px 0 10px}
+input:focus{outline:2px solid var(--lar);border-color:var(--lar)}
+label{font-weight:800;font-size:14px}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:600;font-size:14px;margin:8px 0}.chk input{width:22px;height:22px;margin-top:2px;accent-color:var(--lar)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
+.chips label{display:flex;align-items:center;gap:6px;background:var(--creme);border-radius:999px;padding:8px 12px;font-weight:700}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:5}
+nav.tabs button{background:none;color:var(--soft);padding:8px 2px;font-size:12px;border-radius:12px}
+nav.tabs button.on{color:var(--lar2);background:var(--creme)}nav.tabs span{display:block;font-size:20px}
+.seg{display:flex;background:var(--creme);border-radius:14px;padding:4px;gap:4px}.seg button{background:none;color:var(--amx);padding:10px 4px;font-size:14px}.seg button.on{background:#fff;box-shadow:0 1px 4px rgba(43,26,61,.15)}
+.note{background:var(--creme);border-radius:14px;padding:12px;font-size:13px;color:var(--soft);margin:12px 0}
+.aula{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.aula:last-child{border:0}
+.aula .n{width:36px;height:36px;border-radius:50%;background:var(--creme);display:grid;place-items:center;font-weight:900;flex:none}.aula.v .n{background:var(--ver);color:#fff}
+.aula .tx{flex:1;min-width:0}.aula small{color:var(--soft)}.aula button{width:auto;padding:8px 12px;font-size:13px}
+.msg{padding:12px;border-radius:12px;margin:10px 0;font-weight:700}.msg.ok{background:#DDF6EE;color:#0E7A5F}.msg.er{background:#FBE3E0;color:var(--lar2)}
+.exemplo{font-size:12px;color:var(--soft)}
+.hide{display:none!important}
+a{color:var(--lar2)}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+"use strict";
+// ===== CONFIGURAÇÃO (único lugar para ajustar) =====
+var CFG = {
+  API: "https://primary-production-4f3e3.up.railway.app/webhook/xodo-afiliados",
+  LOJA: "https://xodobrasil.shop",            // endereço da loja XODÓ (ex.: https://loja.exemplo.com.br). Vazio = esconde o link de divulgação.
+  WHATSAPP_EQUIPE: "", // só dígitos com DDI (ex.: 5511999999999). Vazio = esconde o botão de ajuda.
+  POLITICA_URL: ""     // página da política de privacidade. Vazio = o cadastro fica bloqueado.
+};
+var CANAIS = [["tiktok","TikTok Shop"],["mercadolivre","Mercado Livre"],["shopee","Shopee"],["amazon","Amazon"],["loja","Loja XODÓ"]];
+var TRILHAS = [["iniciante","Iniciante"],["mediano","Mediano"],["pro","Pro"]];
+var STATUS = {em_conferencia:["Em conferência","p-em"],confirmada:["Confirmada","p-ok"],paga:["Paga","p-pg"],declarada:["Declarada","p-de"],cancelada:["Cancelada","p-ca"]};
+var CSTATUS = {ativo:"Ativo",em_conexao:"Em conexão",pausado:"Pausado"};
+
+var $app = document.getElementById("app");
+var S = {tab:"inicio", trilha:null, dados:null, token:null};
+
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function brl(n){return Number(n||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});}
+function dia(d){try{return new Date(d).toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"});}catch(e){return "";}}
+function canalNome(c){for(var i=0;i<CANAIS.length;i++){if(CANAIS[i][0]===c)return CANAIS[i][1];}return c;}
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v);}catch(e){}return null;}
+
+function api(corpo){
+  return fetch(CFG.API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(corpo)})
+    .then(function(r){return r.json();})
+    .catch(function(){return {ok:false,mensagem:"Sem conexão agora. Tente de novo em instantes."};});
+}
+
+// ===== token: vem no link (#t=...) e é apagado da barra de endereço =====
+function lerToken(){
+  var m = /[#&]t=([A-Za-z0-9_-]{24,80})/.exec(location.hash||"");
+  if(m){ store("xodo_t", m[1]); try{history.replaceState(null,"",location.pathname+location.search);}catch(e){} return m[1]; }
+  var t = store("xodo_t"); return (t && /^[A-Za-z0-9_-]{24,80}$/.test(t)) ? t : null;
+}
+
+function carregar(){
+  if(!S.token){ telaEntrada(); return; }
+  $app.innerHTML = '<div class="wrap"><div class="empty" style="padding-top:40vh">Carregando…</div></div>';
+  api({acao:"painel", token:S.token}).then(function(d){
+    if(!d || d.ok!==true){ store("xodo_t",null); S.token=null; telaEntrada(d && d.mensagem); return; }
+    S.dados = d; if(!S.trilha) S.trilha = d.trilha_sugerida || "iniciante"; desenhar();
+  });
+}
+
+function topo(d){
+  var nome = String(d.afiliado.nome||"").split(" ")[0];
+  return '<header class="top"><div class="row"><div class="logo">XODÓ<b>.</b> afiliados</div><span class="pill p-de" style="background:rgba(255,255,255,.15);color:#fff">'+esc(d.afiliado.codigo)+'</span></div><div class="hi">Olá,<strong>'+esc(nome)+'</strong></div></header>';
+}
+
+function desenhar(){
+  var d = S.dados, h = topo(d) + '<div class="wrap">';
+  if(S.tab==="inicio") h += vInicio(d);
+  else if(S.tab==="vendas") h += vVendas(d);
+  else if(S.tab==="academia") h += vAcademia(d);
+  else h += vPerfil(d);
+  h += '</div><nav class="tabs">'+[["inicio","🏠","Início"],["vendas","💰","Vendas"],["academia","🎓","Academia"],["perfil","👤","Perfil"]].map(function(t){return '<button data-tab="'+t[0]+'" class="'+(S.tab===t[0]?"on":"")+'"><span>'+t[1]+'</span>'+t[2]+'</button>';}).join("")+'</nav>';
+  $app.innerHTML = h;
+  Array.prototype.forEach.call($app.querySelectorAll("[data-tab]"),function(b){b.onclick=function(){S.tab=b.getAttribute("data-tab");desenhar();window.scrollTo(0,0);};});
+  var tr = $app.querySelectorAll("[data-trilha]"); Array.prototype.forEach.call(tr,function(b){b.onclick=function(){S.trilha=b.getAttribute("data-trilha");desenhar();};});
+  var av = $app.querySelectorAll("[data-aula]"); Array.prototype.forEach.call(av,function(b){b.onclick=function(){marcarAula(parseInt(b.getAttribute("data-aula"),10),b);};});
+  var cp = $app.querySelector("[data-copiar]"); if(cp) cp.onclick=copiarLink;
+  var sa = $app.querySelector("[data-sair]"); if(sa) sa.onclick=function(){store("xodo_t",null);S.token=null;S.dados=null;telaEntrada();};
+  var rf = $app.querySelector("[data-atualizar]"); if(rf) rf.onclick=carregar;
+}
+
+function vInicio(d){
+  var m = d.mes||{}, conf = d.confirmadas||0, dg = d.degraus||{produto_novo:5,amostra:20};
+  var alvo = conf < dg.produto_novo ? dg.produto_novo : dg.amostra;
+  var pct = Math.min(100, Math.round(conf/alvo*100));
+  var prox = conf < dg.produto_novo ? "Faltam "+(dg.produto_novo-conf)+" vendas confirmadas para você ver nossos produtos novos primeiro." : (conf < dg.amostra ? "Faltam "+(dg.amostra-conf)+" vendas confirmadas para ganhar uma amostra grátis." : "Você chegou ao topo dos degraus. Parabéns!");
+  var h = '<div class="card"><h2>Neste mês</h2><div class="big">'+brl(m.valor)+'</div><div class="sub">em '+(m.qtd||0)+' venda'+((m.qtd||0)===1?"":"s")+' · comissão '+brl(m.comissao)+'</div></div>';
+  h += '<div class="grid2"><div class="card" style="margin-top:0"><h2>A receber</h2><div class="big" style="font-size:24px">'+brl(d.a_receber)+'</div><div class="sub">já confirmado</div></div>';
+  h += '<div class="card" style="margin-top:0"><h2>Confirmadas</h2><div class="big" style="font-size:24px">'+conf+'</div><div class="sub">vendas</div></div></div>';
+  h += '<div class="card"><h2>Seu próximo degrau</h2><div class="bar"><i style="width:'+pct+'%"></i></div><div class="sub">'+esc(prox)+'</div></div>';
+  h += '<div class="card"><h2>Últimas vendas</h2>'+listaVendas((d.vendas||[]).slice(0,5))+'</div>';
+  h += '<button class="sec" data-atualizar>Atualizar</button>';
+  h += '<div class="note">Venda “em conferência” ainda pode mudar (cancelamento, devolução). Só vendas confirmadas contam para a comissão e para os degraus. Não prometemos ganho: o resultado depende do seu trabalho.</div>';
+  return h;
+}
+function listaVendas(v){
+  if(!v.length) return '<div class="empty">Ainda não há vendas por aqui. Assim que a primeira entrar, ela aparece nesta tela.</div>';
+  return v.map(function(x){
+    var st = STATUS[x.status]||[x.status,"p-de"];
+    var ver = x.fonte==="print" ? ' <span class="pill p-nv">não verificada</span>' : "";
+    return '<div class="item"><div class="l"><div class="t">'+esc(x.produto||"Produto")+'</div><div class="sub">'+esc(canalNome(x.canal))+' · '+esc(dia(x.data_venda))+ver+'</div></div><div class="r"><div class="t">'+brl(x.valor)+'</div><span class="pill '+st[1]+'">'+esc(st[0])+'</span></div></div>';
+  }).join("");
+}
+function vVendas(d){
+  var por = {}; (d.vendas||[]).forEach(function(x){por[x.canal]=(por[x.canal]||0)+1;});
+  var h = '<div class="card"><h2>Por canal</h2>'+(d.canais||[]).map(function(c){
+    var on = c.status==="ativo";
+    return '<div class="item"><div class="l"><div class="t">'+esc(c.nome)+'</div><div class="sub">'+(on?"Conectado":esc(CSTATUS[c.status]||c.status))+'</div></div><div class="r"><div class="t">'+(por[c.codigo]||0)+'</div><div class="sub">nas últimas 20</div></div></div>';
+  }).join("")+'</div>';
+  h += '<div class="card"><h2>Últimas 20 vendas</h2>'+listaVendas(d.vendas||[])+'</div>';
+  h += '<div class="note">Vendas do TikTok Shop e do Mercado Livre entram em lotes, depois que a equipe confere os relatórios das plataformas. Se algo não bater, fale com a equipe.</div>';
+  return h;
+}
+function vAcademia(d){
+  var seg = '<div class="seg">'+TRILHAS.map(function(t){return '<button data-trilha="'+t[0]+'" class="'+(S.trilha===t[0]?"on":"")+'">'+t[1]+(d.trilha_sugerida===t[0]?" ★":"")+'</button>';}).join("")+'</div>';
+  var aulas = (d.aulas||[]).filter(function(a){return a.trilha===S.trilha;});
+  var vistas = aulas.filter(function(a){return a.visto;}).length;
+  var h = '<div style="margin-top:14px">'+seg+'</div><div class="card"><h2>'+vistas+' de '+aulas.length+' aulas vistas</h2>';
+  h += aulas.length ? aulas.map(function(a,i){
+    return '<div class="aula'+(a.visto?" v":"")+'"><div class="n">'+(a.visto?"✓":(i+1))+'</div><div class="tx"><div style="font-weight:800">'+esc(a.titulo)+'</div>'+(a.tag?'<small>'+esc(a.tag)+'</small>':'')+'</div>'+(a.visto?'':'<button class="sec" data-aula="'+a.id+'">Marquei como vista</button>')+'</div>';
+  }).join("") : '<div class="empty">Em breve.</div>';
+  h += '</div><div class="note">★ é a trilha sugerida para o seu momento. Os vídeos são liberados aos poucos pela equipe XODÓ.</div>';
+  return h;
+}
+function vPerfil(d){
+  var a = d.afiliado, h = '<div class="card"><h2>Seus dados</h2><div class="item"><div class="l"><div class="sub">Nome</div><div class="t">'+esc(a.nome)+'</div></div></div><div class="item"><div class="l"><div class="sub">Código</div><div class="t">'+esc(a.codigo)+'</div></div></div><div class="item"><div class="l"><div class="sub">Comissão na loja XODÓ</div><div class="t">'+(a.pct!=null?esc(a.pct)+"%":"—")+'</div></div></div></div>';
+  if(CFG.LOJA){
+    h += '<div class="card"><h2>Seu link da loja XODÓ</h2><div class="sub" style="overflow-wrap:anywhere;margin-bottom:10px" id="lk">'+esc(linkLoja(a.codigo))+'</div><button data-copiar>Copiar meu link</button><div class="note">Quem comprar por esse link conta para você (vale o último link usado nos últimos 30 dias).</div></div>';
+  }
+  h += '<div class="card"><h2>Seus canais</h2>'+(d.canais||[]).map(function(c){return '<div class="item"><div class="l"><div class="t">'+esc(c.nome)+'</div><div class="sub">'+(c.handle?esc(c.handle):"")+'</div></div><div class="r sub">'+esc(CSTATUS[c.status]||c.status)+'</div></div>';}).join("")+'</div>';
+  if(CFG.WHATSAPP_EQUIPE) h += '<a class="btn sec" style="margin-bottom:12px" href="https://wa.me/'+esc(CFG.WHATSAPP_EQUIPE)+'" rel="noopener">Falar com a equipe</a>';
+  if(CFG.POLITICA_URL) h += '<div class="sub" style="text-align:center;margin:8px"><a href="'+esc(CFG.POLITICA_URL)+'" rel="noopener">Política de privacidade</a></div>';
+  h += '<button class="sec" data-sair>Sair deste aparelho</button>';
+  return h;
+}
+function linkLoja(cod){ return CFG.LOJA.replace(/\/+$/,"") + "/?ref=" + encodeURIComponent(cod); }
+function copiarLink(){
+  var t = linkLoja(S.dados.afiliado.codigo), b = $app.querySelector("[data-copiar]");
+  function ok(){ if(b){ b.textContent="Link copiado ✓"; setTimeout(function(){b.textContent="Copiar meu link";},1800);} }
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(ok,function(){window.prompt("Copie o link:",t);}); } else { window.prompt("Copie o link:",t); }
+}
+function marcarAula(id,btn){
+  if(!(id>=1)) return; btn.disabled = true;
+  api({acao:"aula_vista", token:S.token, aula_id:id}).then(function(r){
+    if(r && r.ok){ (S.dados.aulas||[]).forEach(function(a){if(a.id===id)a.visto=true;}); desenhar(); } else { btn.disabled=false; }
+  });
+}
+
+// ===== entrada e cadastro =====
+function telaEntrada(msg){
+  $app.innerHTML = '<header class="top"><div class="row"><div class="logo">XODÓ<b>.</b> afiliados</div></div><div class="hi">Venda os produtos que os pets e os tutores amam<strong>Entre ou peça seu convite</strong></div></header><div class="wrap">'+
+    (msg?'<div class="msg er">'+esc(msg)+'</div>':'')+
+    '<div class="card"><h2>Já tenho acesso</h2><div class="sub">Abra o link que a equipe XODÓ mandou para você no WhatsApp. Ele entra sozinho, sem senha.</div></div>'+
+    '<div class="card"><h2>Quero ser afiliado</h2>'+
+    '<form id="f" novalidate><label>Seu nome</label><input type="text" name="nome" maxlength="80" autocomplete="name" required>'+
+    '<label>WhatsApp com DDD</label><input type="tel" name="whatsapp" inputmode="tel" autocomplete="tel" placeholder="(11) 90000-0000" required>'+
+    '<label>E-mail (opcional)</label><input type="email" name="email" maxlength="120" autocomplete="email">'+
+    '<label>Onde você vende ou quer vender?</label><div class="chips">'+CANAIS.map(function(c){return '<label><input type="checkbox" name="canais" value="'+c[0]+'">'+esc(c[1])+'</label>';}).join("")+'</div>'+
+    '<label>Seu @ ou perfil principal (opcional)</label><input type="text" name="handle" maxlength="60" placeholder="@seuperfil">'+
+    '<div class="chk"><input type="checkbox" name="aceite" id="ac"><label for="ac" style="font-weight:600">Li e aceito que a XODÓ use meus dados para o programa de afiliados'+(CFG.POLITICA_URL?' (<a href="'+esc(CFG.POLITICA_URL)+'" rel="noopener" target="_blank">política de privacidade</a>)':'')+'.</label></div>'+
+    '<div id="res"></div><button type="submit" id="go">Quero participar</button></form>'+
+    (CFG.POLITICA_URL?'':'<div class="note">Cadastro ainda fechado: estamos finalizando a política de privacidade. Fale com a equipe para receber seu convite.</div>')+
+    '</div></div>';
+  var f = document.getElementById("f"); if(!CFG.POLITICA_URL){ document.getElementById("go").disabled = true; }
+  f.onsubmit = function(e){
+    e.preventDefault();
+    var fd = new FormData(f), res = document.getElementById("res"), go = document.getElementById("go");
+    var nome = String(fd.get("nome")||"").trim(), zap = String(fd.get("whatsapp")||"").replace(/\D/g,"");
+    if(nome.length<2){res.innerHTML='<div class="msg er">Conte seu nome.</div>';return;}
+    if(zap.length<10||zap.length>13){res.innerHTML='<div class="msg er">Confira o WhatsApp com DDD.</div>';return;}
+    if(!document.getElementById("ac").checked){res.innerHTML='<div class="msg er">Precisamos do seu aceite para continuar.</div>';return;}
+    go.disabled = true; res.innerHTML = "";
+    api({acao:"cadastrar", nome:nome, whatsapp:zap, email:String(fd.get("email")||"").trim(), canais:fd.getAll("canais").map(function(c){return {canal:c, handle:String(fd.get("handle")||"").trim()};}), aceite:true}).then(function(r){
+      go.disabled = false;
+      if(r && r.ok){ f.innerHTML = '<div class="msg ok">'+esc(r.mensagem||"Recebemos seu cadastro!")+'</div>'; }
+      else res.innerHTML = '<div class="msg er">'+esc((r&&r.mensagem)||"Não deu certo. Tente de novo.")+'</div>';
+    });
+  };
+}
+
+S.token = lerToken();
+carregar();
+if("serviceWorker" in navigator){ /* sem cache offline na Fase 1: dados de venda sempre frescos */ }
+</script>
+</body>
+</html>
