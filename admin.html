@@ -48,8 +48,8 @@ h1{font-size:22px;margin:16px 0 4px}h2{font-size:18px;margin:22px 0 10px}
 .pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:800;background:#EEE6F5;white-space:nowrap}
 .pill.aceito,.pill.vendendo,.pill.postando,.pill.confirmada,.pill.ativa{background:#DDF5EC;color:#0E7A5F}.pill.cadastrado,.pill.convidado,.pill.em_conferencia{background:#FFF0D6;color:var(--warn)}.pill.pausado,.pill.cancelada,.pill.off{background:#F4DCD8;color:#A33}.pill.paga{background:var(--amx);color:#fff}
 .act{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
-select,input[type=text],input[type=search],textarea{font:inherit;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:#fff;color:var(--amx);min-height:44px;max-width:100%}
-textarea{width:100%;min-height:80px}input[type=text],input[type=search]{width:100%}
+select,input[type=text],input[type=search],input[type=password],textarea{font:inherit;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:#fff;color:var(--amx);min-height:44px;max-width:100%}
+textarea{width:100%;min-height:80px}input[type=text],input[type=search],input[type=password]{width:100%}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.chip{background:#fff;border:2px solid var(--line);border-radius:999px;padding:7px 14px;min-height:38px;font-size:14px;color:var(--amx)}.chip.on{background:var(--amx);border-color:var(--amx);color:#fff}
 .box{background:var(--creme);border-radius:14px;padding:12px;margin-top:10px;font-size:14px;font-weight:600;word-break:break-all}
 .msg{padding:12px;border-radius:12px;font-weight:700;margin:12px 0;background:#F4DCD8}.msg.good{background:#DDF5EC;color:#0E7A5F}.msg.warn{background:#FFF0D6;color:var(--warn)}
@@ -87,8 +87,9 @@ function pill(s){return '<span class="pill '+esc(s)+'">'+esc(rot(s))+'</span>';}
 function chamar(c){c.token=tok;return fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(c)}).then(function(r){return r.json();}).catch(function(){return {ok:false,mensagem:"Sem conexão. Tente de novo."};});}
 function lerToken(){var m=/[#&]t=([A-Za-z0-9_-]{24,80})/.exec(location.hash||"");if(m){try{localStorage.setItem("xodo_adm",m[1]);}catch(e){}try{history.replaceState(null,"",location.pathname);}catch(e){}return m[1];}try{return localStorage.getItem("xodo_adm")||"";}catch(e){return "";}}
 function copiar(t,b){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent="Copiado!";},function(){b.textContent="Copie manualmente";});}
-function entrada(msg){$sair.style.display="none";$atu.style.display="none";$nav.style.display="none";
-  $app.innerHTML='<h1>Acesso restrito</h1><div class="c"><div class="sub">Abra o link do painel que você gerou no n8n (fluxo 68, botão "0 Gerar meu acesso master"). Ele entra sozinho e fica guardado neste aparelho.</div></div>'+(msg?'<div class="msg">'+esc(msg)+'</div>':'');}
+function entrada(msg,bom){$sair.style.display="none";$atu.style.display="none";$nav.style.display="none";
+  $app.innerHTML='<h1>Entrar no painel</h1><div class="c"><form id="lf" autocomplete="on"><label class="lblf" for="le">E-mail</label><input type="text" id="le" name="username" autocomplete="username" inputmode="email" autocapitalize="none" spellcheck="false" maxlength="120"><label class="lblf" for="ls">Senha</label><input type="password" id="ls" name="password" autocomplete="current-password" maxlength="200"><div class="act"><button type="submit" id="lb">Entrar</button></div></form><div id="lmsg">'+(msg?aviso(msg,bom?"good":""):"")+'</div></div>'+
+   '<div class="sub">Primeiro acesso ou esqueceu a senha? Abra uma vez o link master do n8n (nó "Gerar token master") e crie seu e-mail e senha na aba Auditoria.</div>';}
 function pend(a){return a.status==="cadastrado"||a.status==="convidado";}
 function menu(){
   var n=R?Number((R.status||{}).cadastrado||0)+Number((R.status||{}).convidado||0):0;
@@ -96,9 +97,9 @@ function menu(){
   $nav.innerHTML=ab.map(function(x){return '<button data-aba="'+x[0]+'" class="'+(aba===x[0]?"on":"")+'"><svg viewBox="0 0 24 24">'+ICON[x[0]==="audit"?"audit":x[0]]+'</svg>'+x[1]+(x[0]==="afiliados"&&n?'<em class="bd" style="font-style:normal">'+n+'</em>':'')+'</button>';}).join("");
   $nav.style.display="flex";$sair.style.display="";$atu.style.display="";
 }
-function carregar(){
+function carregar(msgNeg,bom){
   chamar({acao:"resumo"}).then(function(r){
-    if(!r||!r.ok){if(r&&r.mensagem==="Acesso negado."){try{localStorage.removeItem("xodo_adm");}catch(e){}return entrada("Acesso negado. Gere um link novo no n8n.");}
+    if(!r||!r.ok){if(r&&r.mensagem==="Acesso negado."){try{localStorage.removeItem("xodo_adm");}catch(e){}tok="";return entrada(msgNeg||"Sessão encerrada. Entre de novo.",bom);}
       $app.innerHTML='<div class="msg">'+esc((r&&r.mensagem)||"Erro.")+'</div>';return;}
     R=r;mostrar();});
 }
@@ -225,14 +226,22 @@ function vAulas(){
 }
 
 /* ===== Auditoria ===== */
-var EV={admin_aprovou:"Você aprovou ou gerou link",admin_pausou:"Você pausou um afiliado",admin_nivel:"Você mudou o nível",admin_nota:"Você editou uma anotação",admin_venda_status:"Você mudou a situação de uma venda",admin_aula:"Você editou uma aula",admin_negado:"Tentativa de acesso negada",aula_vista:"Assistiu uma aula",cadastro:"Cadastro no app"};
+var EV={admin_aprovou:"Você aprovou ou gerou link",admin_pausou:"Você pausou um afiliado",admin_nivel:"Você mudou o nível",admin_nota:"Você editou uma anotação",admin_venda_status:"Você mudou a situação de uma venda",admin_aula:"Você editou uma aula",admin_negado:"Tentativa de acesso negada",admin_login:"Entrada com e-mail e senha",admin_login_falhou:"Senha incorreta no login",admin_login_criado:"Você criou ou trocou seu login",admin_saiu_de_todos:"Você saiu de todos os aparelhos",aula_vista:"Assistiu uma aula",cadastro:"Cadastro no app"};
 function evRot(t){return EV[t]||t;}
 function vAudit(){
   var h='<h1>Auditoria e segurança</h1><p class="sub">Registro das ações do painel e dos acessos. Os últimos 150 eventos.</p>';
-  h+='<div class="c"><div class="n">Seu acesso</div><div class="m">O token fica só neste aparelho e no banco aparece só como código irreversível. Para sair de todos os aparelhos de uma vez, rode "Gerar token master" no n8n: o antigo morre na hora.</div><div class="act"><button class="sm out" data-sairaqui="1">Sair deste aparelho</button></div></div>';
+  h+='<div id="acc"></div>';
   if(Number(R.negados_24h)>0)h+=aviso(R.negados_24h+" tentativa(s) negada(s) nas últimas 24h.","warn");
   h+='<div id="ev"><div class="empty">Carregando…</div></div>';$app.innerHTML=h;
   chamar({acao:"auditoria"}).then(function(r){var el=document.getElementById("ev");if(!el)return;if(!r||!r.ok){el.innerHTML=aviso((r&&r.mensagem)||"Erro.");return;}
+    var ad=r.admins||[],ac=document.getElementById("acc");
+    if(ac)ac.innerHTML='<div class="c"><div class="n">Meu acesso (login do administrador)</div><div class="m">'+(ad.length?ad.map(function(a){return esc(a.email)+(a.ultimo_login?" · último acesso "+dt(a.ultimo_login):" · nunca entrou");}).join("<br>"):"Nenhum e-mail cadastrado ainda. Crie o seu abaixo.")+'</div><div class="m">'+Number(r.sessoes||0)+' aparelho(s) conectado(s) com e-mail e senha.</div>'+
+      '<label class="lblf" for="ce">E-mail do administrador</label><input type="text" id="ce" autocomplete="username" inputmode="email" autocapitalize="none" spellcheck="false" maxlength="120" value="'+esc(ad[0]?ad[0].email:"")+'">'+
+      '<label class="lblf" for="cs">Senha nova (mínimo 12 caracteres)</label><input type="password" id="cs" autocomplete="new-password" maxlength="200">'+
+      '<label class="lblf" for="cr">Repita a senha</label><input type="password" id="cr" autocomplete="new-password" maxlength="200">'+
+      '<div class="act"><button data-cl="1">Salvar meu login</button></div><div id="cres"></div>'+
+      '<div class="m" style="margin-top:12px">Ao salvar, os aparelhos conectados saem e você entra de novo com o e-mail e a senha. O link master do n8n continua como chave de reserva.</div>'+
+      '<div class="act"><button class="sm out" data-sg="1">Sair de todos os aparelhos</button><button class="sm out" data-sairaqui="1">Sair deste aparelho</button></div></div>';
     var l=r.eventos||[];if(!l.length){el.innerHTML='<div class="empty">Sem registros.</div>';return;}
     el.innerHTML=l.map(function(e){var d=e.detalhe||{},ks=Object.keys(d).slice(0,4).map(function(k){return k+": "+String(d[k]).slice(0,60);}).join(" · ");
       return '<div class="tl"><b>'+esc(evRot(e.tipo))+'</b>'+(e.nome?' · '+esc(e.nome):"")+'<small>'+dt(e.criado_em)+(ks?" · "+esc(ks):"")+'</small></div>';}).join("");});
@@ -250,6 +259,16 @@ document.addEventListener("click",function(e){
   if((b=t.closest("[data-csv]"))){return baixarCsv();}
   if((b=t.closest("[data-cp]"))){return copiar(b.getAttribute("data-cp"),b);}
   if((b=t.closest("[data-sairaqui]"))){return sair();}
+  if((b=t.closest("[data-sg]"))){if(!confirm("Sair de todos os aparelhos conectados com e-mail e senha?"))return;return chamar({acao:"sair_geral"}).then(function(){carregar("Todos os aparelhos saíram. Entre de novo.",true);});}
+  if((b=t.closest("[data-cl]"))){
+    var em=document.getElementById("ce").value.trim(),s1=document.getElementById("cs").value,s2=document.getElementById("cr").value,cr=document.getElementById("cres");
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){cr.innerHTML=aviso("Confira o e-mail.");return;}
+    if(s1.length<12){cr.innerHTML=aviso("A senha precisa ter pelo menos 12 caracteres.");return;}
+    if(s1!==s2){cr.innerHTML=aviso("As duas senhas não são iguais.");return;}
+    b.disabled=true;return chamar({acao:"criar_login",email:em,senha:s1}).then(function(r){b.disabled=false;
+      if(!r||!r.ok){cr.innerHTML=aviso((r&&r.mensagem)||"Não deu certo.");return;}
+      document.getElementById("cs").value="";document.getElementById("cr").value="";carregar("Login salvo. Agora entre com seu e-mail e senha.",true);});
+  }
   if((b=t.closest("[data-vst]"))){
     var p2=b.getAttribute("data-vst").split(":"),txt={confirmada:"Confirmar esta venda?",paga:"Registrar que você PAGOU a comissão desta venda? O app não move dinheiro, só anota.",cancelada:"Cancelar esta venda?",em_conferencia:"Reabrir esta venda para conferência?"}[p2[1]];
     if(!confirm(txt))return;b.disabled=true;
@@ -275,7 +294,15 @@ document.addEventListener("click",function(e){
     });
   }
 });
-function sair(){try{localStorage.removeItem("xodo_adm");}catch(e){}tok="";R=null;fechar();entrada("");}
+function sair(){var f=tok?chamar({acao:"sair"}):Promise.resolve();f.then(function(){try{localStorage.removeItem("xodo_adm");}catch(e){}tok="";R=null;fechar();entrada("");});}
+document.addEventListener("submit",function(e){
+  if(!e.target||e.target.id!=="lf")return;e.preventDefault();
+  var em=document.getElementById("le").value.trim(),sn=document.getElementById("ls").value,bt=document.getElementById("lb"),m=document.getElementById("lmsg");
+  if(!em||!sn){m.innerHTML=aviso("Digite o e-mail e a senha.");return;}
+  bt.disabled=true;chamar({acao:"entrar",email:em,senha:sn}).then(function(r){bt.disabled=false;
+    if(!r||!r.ok||!r.token){m.innerHTML=aviso((r&&r.mensagem)||"Não deu certo.");return;}
+    tok=r.token;try{localStorage.setItem("xodo_adm",tok);}catch(x){}$app.innerHTML='<div class="empty">Carregando…</div>';carregar();});
+});
 $sair.onclick=sair;$atu.onclick=function(){carregar();};
 tok=lerToken();if(!tok)entrada("");else carregar();
 })();
