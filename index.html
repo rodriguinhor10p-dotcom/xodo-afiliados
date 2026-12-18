@@ -12,12 +12,26 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--amx);font-family:Nunito,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px}
 body{min-height:100vh;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
-.wrap{max-width:480px;margin:0 auto;padding:0 16px}
-header.top{background:var(--amx);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 16px 18px;border-radius:0 0 22px 22px}
-header.top .row{max-width:480px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.logo{font-weight:900;letter-spacing:.5px;font-size:20px}.logo b{color:var(--lar)}
-.hi{font-size:14px;opacity:.85;margin-top:10px;max-width:480px;margin-inline:auto}
-.hi strong{font-size:20px;display:block;opacity:1}
+.wrap{max-width:480px;margin:0 auto;padding:0 20px}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(20px + env(safe-area-inset-top)) 0 4px}
+.hd h1{margin:0;font-size:26px;font-weight:800;line-height:1.2}
+.hd .s{font-size:14px;font-weight:600;color:var(--soft)}
+.av{width:46px;height:46px;border-radius:50%;background:var(--rosa);display:grid;place-items:center;font-size:19px;font-weight:800;flex:none}
+.brand{font-weight:900;font-size:22px;padding:calc(20px + env(safe-area-inset-top)) 0 0}.brand b{color:var(--lar)}
+.hero{background:var(--amx);color:var(--creme);border-radius:24px;padding:20px;margin:14px 0}
+.hero .a{font-size:15px;font-weight:600;color:#E9DDF2}.hero .n{font-size:40px;font-weight:800;line-height:1.15;word-break:break-word}
+.hero .c{font-size:18px;font-weight:700}.hero .c b{color:var(--lar);font-weight:800}
+.hero hr{border:0;height:1px;background:rgba(255,244,232,.2);margin:14px 0 12px}
+.hero .r{display:flex;justify-content:space-between;gap:8px;font-size:14px;font-weight:700}
+.hero .bar2{height:10px;border-radius:5px;background:rgba(255,244,232,.2);margin-top:8px;overflow:hidden}.hero .bar2 i{display:block;height:100%;background:var(--lar);border-radius:5px}
+.hero .t{font-size:14px;font-weight:600;color:#E9DDF2;margin-top:8px}
+.live{display:flex;gap:8px;align-items:flex-start;font-size:12px;font-weight:600;color:var(--soft);line-height:1.45;margin:6px 0 14px}.live i{width:8px;height:8px;border-radius:50%;background:var(--ver);margin-top:5px;flex:none}
+.cta{height:58px;border-radius:18px;background:var(--lar);color:var(--amx);font-size:19px;display:flex;align-items:center;justify-content:center;gap:10px}
+.h2r{display:flex;align-items:baseline;justify-content:space-between;margin:22px 0 10px}.h2r h2{margin:0;font-size:20px;font-weight:800}.h2r a,.h2r button{width:auto;background:none;color:var(--lar2);padding:0;font-size:14px;font-weight:700}
+.prot{background:var(--creme);border:1px solid var(--rosa);border-radius:20px;padding:18px;margin:22px 0 14px}
+.prot h3{margin:0 0 8px;font-size:19px;font-weight:800;display:flex;gap:10px;align-items:center}.prot p{margin:0 0 8px;font-size:14px;font-weight:600;color:var(--amx2);line-height:1.5}
+.prot button,.prot .btn{height:50px;border-radius:14px;font-size:15px;margin-top:10px;padding:0 12px;display:flex;align-items:center;justify-content:center}
+.prot .o{background:transparent;color:var(--amx);border:2px solid var(--amx)}.prot .d{background:var(--amx);color:var(--creme)}
 .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;margin:14px 0;box-shadow:0 2px 10px rgba(43,26,61,.05)}
 .card h2{margin:0 0 10px;font-size:15px;color:var(--soft);font-weight:800;text-transform:uppercase;letter-spacing:.6px}
 .big{font-size:34px;font-weight:900;line-height:1.1}
@@ -37,9 +51,9 @@ label{font-weight:800;font-size:14px}
 .chk{display:flex;gap:10px;align-items:flex-start;font-weight:600;font-size:14px;margin:8px 0}.chk input{width:22px;height:22px;margin-top:2px;accent-color:var(--lar)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
 .chips label{display:flex;align-items:center;gap:6px;background:var(--creme);border-radius:999px;padding:8px 12px;font-weight:700}
-nav.tabs{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:5}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:5}
 nav.tabs button{background:none;color:var(--soft);padding:8px 2px;font-size:12px;border-radius:12px}
-nav.tabs button.on{color:var(--lar2);background:var(--creme)}nav.tabs span{display:block;font-size:20px}
+nav.tabs button.on{color:var(--lar2);background:var(--creme)}nav.tabs svg{display:block;margin:0 auto 3px}
 .seg{display:flex;background:var(--creme);border-radius:14px;padding:4px;gap:4px}.seg button{background:none;color:var(--amx);padding:10px 4px;font-size:14px}.seg button.on{background:#fff;box-shadow:0 1px 4px rgba(43,26,61,.15)}
 .note{background:var(--creme);border-radius:14px;padding:12px;font-size:13px;color:var(--soft);margin:12px 0}
 .aula{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.aula:last-child{border:0}
@@ -99,41 +113,64 @@ function carregar(){
   });
 }
 
-function topo(d){
-  var nome = String(d.afiliado.nome||"").split(" ")[0];
-  return '<header class="top"><div class="row"><div class="logo">XODÓ<b>.</b> afiliados</div><span class="pill p-de" style="background:rgba(255,255,255,.15);color:#fff">'+esc(d.afiliado.codigo)+'</span></div><div class="hi">Olá,<strong>'+esc(nome)+'</strong></div></header>';
+var ICONES = {"inicio": "<path d=\"M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z\"/>", "vender": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M10 8l6 4-6 4z\"/>", "vendas": "<path d=\"M6 3h12v18l-3-2-3 2-3-2-3 2z\"/><path d=\"M9 8h6M9 12h6\"/>", "academia": "<path d=\"M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z\"/><path d=\"M4 21V5\"/>", "mais": "<circle cx=\"5\" cy=\"12\" r=\"1.5\"/><circle cx=\"12\" cy=\"12\" r=\"1.5\"/><circle cx=\"19\" cy=\"12\" r=\"1.5\"/>"};
+var ABAS = [["inicio","Início"],["vender","Vender"],["vendas","Vendas"],["academia","Academia"],["mais","Mais"]];
+function svg(n,w){return '<svg width="'+(w||24)+'" height="'+(w||24)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICONES[n]+'</svg>';}
+
+function cabecalho(d){
+  var a = d.afiliado, nome = String(a.nome||"").split(" ")[0];
+  return '<div class="hd"><div><h1>Olá, '+esc(nome)+'</h1><div class="s">Afiliado XODÓ · Nível '+esc(a.nivel)+(a.pct!=null?' · '+esc(a.pct)+'%':'')+'</div></div><div class="av" aria-hidden="true">'+esc(nome.charAt(0).toUpperCase())+'</div></div>';
 }
 
 function desenhar(){
-  var d = S.dados, h = topo(d) + '<div class="wrap">';
+  var d = S.dados, h = '<div class="wrap">'+cabecalho(d);
   if(S.tab==="inicio") h += vInicio(d);
+  else if(S.tab==="vender") h += vVender(d);
   else if(S.tab==="vendas") h += vVendas(d);
   else if(S.tab==="academia") h += vAcademia(d);
   else h += vPerfil(d);
-  h += '</div><nav class="tabs">'+[["inicio","🏠","Início"],["vendas","💰","Vendas"],["academia","🎓","Academia"],["perfil","👤","Perfil"]].map(function(t){return '<button data-tab="'+t[0]+'" class="'+(S.tab===t[0]?"on":"")+'"><span>'+t[1]+'</span>'+t[2]+'</button>';}).join("")+'</nav>';
+  h += '</div><nav class="tabs">'+ABAS.map(function(t){return '<button data-tab="'+t[0]+'" class="'+(S.tab===t[0]?"on":"")+'">'+svg(t[0])+t[1]+'</button>';}).join("")+'</nav>';
   $app.innerHTML = h;
   Array.prototype.forEach.call($app.querySelectorAll("[data-tab]"),function(b){b.onclick=function(){S.tab=b.getAttribute("data-tab");desenhar();window.scrollTo(0,0);};});
-  var tr = $app.querySelectorAll("[data-trilha]"); Array.prototype.forEach.call(tr,function(b){b.onclick=function(){S.trilha=b.getAttribute("data-trilha");desenhar();};});
-  var av = $app.querySelectorAll("[data-aula]"); Array.prototype.forEach.call(av,function(b){b.onclick=function(){marcarAula(parseInt(b.getAttribute("data-aula"),10),b);};});
+  Array.prototype.forEach.call($app.querySelectorAll("[data-trilha]"),function(b){b.onclick=function(){S.trilha=b.getAttribute("data-trilha");desenhar();};});
+  Array.prototype.forEach.call($app.querySelectorAll("[data-aula]"),function(b){b.onclick=function(){marcarAula(parseInt(b.getAttribute("data-aula"),10),b);};});
   var cp = $app.querySelector("[data-copiar]"); if(cp) cp.onclick=copiarLink;
   var sa = $app.querySelector("[data-sair]"); if(sa) sa.onclick=function(){store("xodo_t",null);S.token=null;S.dados=null;telaEntrada();};
   var rf = $app.querySelector("[data-atualizar]"); if(rf) rf.onclick=carregar;
+  var cc = $app.querySelector("[data-como]"); if(cc) cc.onclick=function(){var e=document.getElementById("como");e.classList.toggle("hide");};
 }
 
 function vInicio(d){
   var m = d.mes||{}, conf = d.confirmadas||0, dg = d.degraus||{produto_novo:5,amostra:20};
   var alvo = conf < dg.produto_novo ? dg.produto_novo : dg.amostra;
   var pct = Math.min(100, Math.round(conf/alvo*100));
-  var prox = conf < dg.produto_novo ? "Faltam "+(dg.produto_novo-conf)+" vendas confirmadas para você ver nossos produtos novos primeiro." : (conf < dg.amostra ? "Faltam "+(dg.amostra-conf)+" vendas confirmadas para ganhar uma amostra grátis." : "Você chegou ao topo dos degraus. Parabéns!");
-  var h = '<div class="card"><h2>Neste mês</h2><div class="big">'+brl(m.valor)+'</div><div class="sub">em '+(m.qtd||0)+' venda'+((m.qtd||0)===1?"":"s")+' · comissão '+brl(m.comissao)+'</div></div>';
-  h += '<div class="grid2"><div class="card" style="margin-top:0"><h2>A receber</h2><div class="big" style="font-size:24px">'+brl(d.a_receber)+'</div><div class="sub">já confirmado</div></div>';
-  h += '<div class="card" style="margin-top:0"><h2>Confirmadas</h2><div class="big" style="font-size:24px">'+conf+'</div><div class="sub">vendas</div></div></div>';
-  h += '<div class="card"><h2>Seu próximo degrau</h2><div class="bar"><i style="width:'+pct+'%"></i></div><div class="sub">'+esc(prox)+'</div></div>';
-  h += '<div class="card"><h2>Últimas vendas</h2>'+listaVendas((d.vendas||[]).slice(0,5))+'</div>';
-  h += '<button class="sec" data-atualizar>Atualizar</button>';
-  h += '<div class="note">Venda “em conferência” ainda pode mudar (cancelamento, devolução). Só vendas confirmadas contam para a comissão e para os degraus. Não prometemos ganho: o resultado depende do seu trabalho.</div>';
+  var prox = conf < dg.produto_novo ? "Faltam "+(dg.produto_novo-conf)+" para ver produto novo em primeira mão." : (conf < dg.amostra ? "Faltam "+(dg.amostra-conf)+" para ganhar uma amostra grátis." : "Você chegou ao topo dos degraus. Parabéns!");
+  var h = '<div class="hero"><div class="a">Este mês você vendeu</div><div class="n">'+brl(m.valor)+'</div><div class="c">Comissão ganha: <b>'+brl(m.comissao)+'</b></div><hr>'+
+    '<div class="r"><span>'+conf+' de '+alvo+' vendas confirmadas</span><span style="color:#E9DDF2">próximo passo</span></div><div class="bar2"><i style="width:'+pct+'%"></i></div><div class="t">'+esc(prox)+'</div></div>';
+  h += '<div class="live"><i></i><span>Loja XODÓ: ao vivo. TikTok Shop e Mercado Livre: atualizados em lotes pela equipe, depois de conferir os relatórios.</span></div>';
+  h += '<button class="cta" data-tab="vender">Postar agora '+svg("vender",22).replace("circle","circle").replace('<circle cx="12" cy="12" r="9"/><path d="M10 8l6 4-6 4z"/>','<path d="M5 12h14M13 6l6 6-6 6"/>')+'</button>';
+  h += '<div class="h2r"><h2>Últimas vendas</h2><button data-tab="vendas">Ver todas</button></div><div class="card" style="margin:0;padding:4px 16px">'+listaVendas((d.vendas||[]).slice(0,5))+'</div>';
+  h += '<div class="h2r"><h2>Seus canais</h2></div><div class="card" style="margin:0;padding:4px 16px">'+(d.canais||[]).map(function(c){
+    var on = c.status==="ativo", txt = on ? (c.codigo==="loja"?"Ao vivo":"Ativo") : (CSTATUS[c.status]||c.status);
+    return '<div class="item" style="align-items:center"><div class="t">'+esc(c.nome)+'</div><span class="pill '+(on?"p-ok":"p-de")+'">'+esc(txt)+'</span></div>';}).join("")+'</div>';
+  h += '<div class="prot"><h3><span style="color:var(--ver)">'+'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>'+'</span>Você está protegido</h3>'+
+    '<p>Cada venda mostra o status: em conferência, confirmada ou paga. Nada some e nada muda sem aviso.</p><p>Sua comissão aparece com o cálculo, sem letra miúda.</p><p>Não mostramos dados de quem comprou.</p>'+
+    '<button class="o" data-como>Como minha comissão é calculada</button><div id="como" class="note hide" style="background:#fff">Comissão = valor líquido do produto (preço × quantidade, menos desconto) × o seu percentual de '+(d.afiliado.pct!=null?esc(d.afiliado.pct)+"%":"nível")+'. A venda fica “em conferência” até passar o prazo de devolução; depois vira “confirmada” e entra no “a receber”. Não prometemos ganho: o resultado depende do seu trabalho.</div>'+
+    (CFG.WHATSAPP_EQUIPE?'<a class="btn d" href="https://wa.me/'+esc(CFG.WHATSAPP_EQUIPE)+'" rel="noopener">Falar com a XODÓ no WhatsApp</a>':'')+'</div>';
+  h += '<div class="card" style="display:flex;gap:16px;justify-content:space-between;margin-top:0"><div><div class="sub">A receber (confirmado)</div><div style="font-weight:800;font-size:20px">'+brl(d.a_receber)+'</div></div><button class="sec" data-atualizar style="width:auto">Atualizar</button></div>';
   return h;
 }
+
+function vVender(d){
+  var h = '<div class="h2r"><h2>Vender</h2></div>';
+  if(CFG.LOJA){
+    h += '<div class="card" style="margin-top:0"><h2>Seu link da loja XODÓ</h2><div class="sub" style="overflow-wrap:anywhere;margin-bottom:10px">'+esc(linkLoja(d.afiliado.codigo))+'</div><button data-copiar>Copiar meu link</button><div class="note">Quem comprar por esse link conta para você (vale o último link usado nos últimos 30 dias).</div></div>';
+  }
+  h += '<div class="card"><h2>Vídeos e legendas prontos</h2><div class="sub">Em breve aqui: vídeos, fotos e legendas dos produtos para você postar em 3 toques. Enquanto isso, veja a Academia para aprender a começar.</div><button class="sec" data-tab="academia" style="margin-top:12px">Ir para a Academia</button></div>';
+  h += '<div class="note">Venda nos marketplaces (TikTok Shop, Mercado Livre, Shopee, Amazon) usa o link de afiliado da própria plataforma. A equipe confere os relatórios e lança as suas vendas aqui.</div>';
+  return h;
+}
+
 function listaVendas(v){
   if(!v.length) return '<div class="empty">Ainda não há vendas por aqui. Assim que a primeira entrar, ela aparece nesta tela.</div>';
   return v.map(function(x){
@@ -153,21 +190,20 @@ function vVendas(d){
   return h;
 }
 function vAcademia(d){
-  var seg = '<div class="seg">'+TRILHAS.map(function(t){return '<button data-trilha="'+t[0]+'" class="'+(S.trilha===t[0]?"on":"")+'">'+t[1]+(d.trilha_sugerida===t[0]?" ★":"")+'</button>';}).join("")+'</div>';
+  var seg = '<div class="seg">'+TRILHAS.map(function(t){return '<button data-trilha="'+t[0]+'" class="'+(S.trilha===t[0]?"on":"")+'">'+t[1]+'</button>';}).join("")+'</div>';
   var aulas = (d.aulas||[]).filter(function(a){return a.trilha===S.trilha;});
   var vistas = aulas.filter(function(a){return a.visto;}).length;
-  var h = '<div style="margin-top:14px">'+seg+'</div><div class="card"><h2>'+vistas+' de '+aulas.length+' aulas vistas</h2>';
+  var h = '<div class="h2r" style="margin-bottom:4px"><h2>Academia XODÓ</h2></div><div class="sub" style="margin-bottom:12px">Comece do zero e poste seu primeiro vídeo</div>'+seg;
+  h += '<div class="sub" style="margin:10px 2px">Sugerimos a trilha pelo número de vendas confirmadas ('+esc(TRILHAS.filter(function(t){return t[0]===d.trilha_sugerida;})[0][1])+'). Você pode ver todas quando quiser.</div>';
+  h += '<div class="card" style="margin-top:0"><div style="display:flex;justify-content:space-between;font-weight:800;margin-bottom:6px"><span>Seu progresso</span><span>'+vistas+' de '+aulas.length+' vistos</span></div>';
   h += aulas.length ? aulas.map(function(a,i){
-    return '<div class="aula'+(a.visto?" v":"")+'"><div class="n">'+(a.visto?"✓":(i+1))+'</div><div class="tx"><div style="font-weight:800">'+esc(a.titulo)+'</div>'+(a.tag?'<small>'+esc(a.tag)+'</small>':'')+'</div>'+(a.visto?'':'<button class="sec" data-aula="'+a.id+'">Marquei como vista</button>')+'</div>';
+    return '<div class="aula'+(a.visto?" v":"")+'"><div class="n">'+(a.visto?"✓":(i+1))+'</div><div class="tx"><div style="font-weight:800">'+esc(a.titulo)+'</div>'+(a.tag?'<small>'+esc(a.tag)+'</small>':'')+'</div>'+(a.visto?'<span class="pill p-ok">Visto</span>':'<button class="sec" data-aula="'+a.id+'">Marcar como visto</button>')+'</div>';
   }).join("") : '<div class="empty">Em breve.</div>';
-  h += '</div><div class="note">★ é a trilha sugerida para o seu momento. Os vídeos são liberados aos poucos pela equipe XODÓ.</div>';
+  h += '</div><div class="note">Os vídeos são liberados aos poucos pela equipe XODÓ.</div>';
   return h;
 }
 function vPerfil(d){
-  var a = d.afiliado, h = '<div class="card"><h2>Seus dados</h2><div class="item"><div class="l"><div class="sub">Nome</div><div class="t">'+esc(a.nome)+'</div></div></div><div class="item"><div class="l"><div class="sub">Código</div><div class="t">'+esc(a.codigo)+'</div></div></div><div class="item"><div class="l"><div class="sub">Comissão na loja XODÓ</div><div class="t">'+(a.pct!=null?esc(a.pct)+"%":"—")+'</div></div></div></div>';
-  if(CFG.LOJA){
-    h += '<div class="card"><h2>Seu link da loja XODÓ</h2><div class="sub" style="overflow-wrap:anywhere;margin-bottom:10px" id="lk">'+esc(linkLoja(a.codigo))+'</div><button data-copiar>Copiar meu link</button><div class="note">Quem comprar por esse link conta para você (vale o último link usado nos últimos 30 dias).</div></div>';
-  }
+  var a = d.afiliado, h = '<div class="h2r"><h2>Mais</h2></div><div class="card" style="margin-top:0"><h2>Seus dados</h2><div class="item"><div class="l"><div class="sub">Nome</div><div class="t">'+esc(a.nome)+'</div></div></div><div class="item"><div class="l"><div class="sub">Código</div><div class="t">'+esc(a.codigo)+'</div></div></div><div class="item"><div class="l"><div class="sub">Comissão na loja XODÓ</div><div class="t">'+(a.pct!=null?esc(a.pct)+"%":"—")+'</div></div></div></div>';
   h += '<div class="card"><h2>Seus canais</h2>'+(d.canais||[]).map(function(c){return '<div class="item"><div class="l"><div class="t">'+esc(c.nome)+'</div><div class="sub">'+(c.handle?esc(c.handle):"")+'</div></div><div class="r sub">'+esc(CSTATUS[c.status]||c.status)+'</div></div>';}).join("")+'</div>';
   if(CFG.WHATSAPP_EQUIPE) h += '<a class="btn sec" style="margin-bottom:12px" href="https://wa.me/'+esc(CFG.WHATSAPP_EQUIPE)+'" rel="noopener">Falar com a equipe</a>';
   if(CFG.POLITICA_URL) h += '<div class="sub" style="text-align:center;margin:8px"><a href="'+esc(CFG.POLITICA_URL)+'" rel="noopener">Política de privacidade</a></div>';
@@ -189,7 +225,7 @@ function marcarAula(id,btn){
 
 // ===== entrada e cadastro =====
 function telaEntrada(msg){
-  $app.innerHTML = '<header class="top"><div class="row"><div class="logo">XODÓ<b>.</b> afiliados</div></div><div class="hi">Venda os produtos que os pets e os tutores amam<strong>Entre ou peça seu convite</strong></div></header><div class="wrap">'+
+  $app.innerHTML = '<div class="wrap"><div class="brand">XODÓ<b>.</b> afiliados</div><div class="hd" style="padding-top:6px"><div><h1>Entre ou peça seu convite</h1><div class="s">Venda os produtos que os pets e os tutores amam</div></div></div>'+
     (msg?'<div class="msg er">'+esc(msg)+'</div>':'')+
     '<div class="card"><h2>Já tenho acesso</h2><div class="sub">Abra o link que a equipe XODÓ mandou para você no WhatsApp. Ele entra sozinho, sem senha.</div></div>'+
     '<div class="card"><h2>Quero ser afiliado</h2>'+
